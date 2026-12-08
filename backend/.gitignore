@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# Local environment / secrets (never commit credentials)
+.env
+
+# IDEs
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
