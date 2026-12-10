@@ -1,0 +1,24 @@
+<po-page-default p-title="Welcome to Hookflow">
+  <div class="po-row">
+    <po-widget
+      class="po-md-6"
+      p-title="Backend API"
+      p-primary-label="Check again"
+      (p-primary-action)="checkApi()"
+    >
+      <po-tag
+        p-label="Status"
+        [p-value]="statusLabels[status()]"
+        [p-type]="statusTypes[status()]"
+      ></po-tag>
+
+      @if (message(); as msg) {
+        <p class="po-mt-2" data-testid="api-message">{{ msg }}</p>
+      } @else if (status() === 'offline') {
+        <p class="po-mt-2" data-testid="api-message">
+          The backend could not be reached. Start it with <code>./mvnw quarkus:dev</code>.
+        </p>
+      }
+    </po-widget>
+  </div>
+</po-page-default>
