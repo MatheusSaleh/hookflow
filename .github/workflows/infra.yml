@@ -1,0 +1,25 @@
+name: Infrastructure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docker-compose.yml
+      - .env.example
+      - scripts/test-infra.sh
+      - .github/workflows/infra.yml
+  pull_request:
+    paths:
+      - docker-compose.yml
+      - .env.example
+      - scripts/test-infra.sh
+      - .github/workflows/infra.yml
+
+jobs:
+  compose-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start services and verify health
+        run: bash scripts/test-infra.sh
